@@ -2,764 +2,1108 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b0b10">
-    <meta name="description" content="VANTA gestaltet moderne, individuelle Websites für Unternehmen. Entdecke digitales Design mit Charakter.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="VANTA – Modernes Webdesign für Unternehmen. Individuelle Websites mit Stil.">
+<title>VANTA® — Digital Studio</title>
 
-    <title>VANTA® – Digital Experiences</title>
+<style>
+:root {
+  --bg: #09090b;
+  --surface: #121215;
+  --surface2: #1b1b20;
+  --white: #ffffff;
+  --soft: #e4e4e7;
+  --muted: #898991;
+  --border: rgba(255,255,255,.11);
+  --accent: #ffffff;
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+::selection {
+  background: white;
+  color: black;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,9,11,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.logo span {
+  color: #77777e;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: .25s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-cta {
+  background: white;
+  color: black !important;
+  padding: 11px 19px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.menu-button {
+  display: none;
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 9px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 660px;
+  padding: 140px 0 115px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  right: -200px;
+  top: -180px;
+  background: radial-gradient(circle, rgba(255,255,255,.10), transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  left: -250px;
+  bottom: -250px;
+  background: radial-gradient(circle, rgba(255,255,255,.045), transparent 70%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.035);
+  padding: 8px 14px;
+  border-radius: 50px;
+  font-size: 10px;
+  color: #d4d4d8;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.dot {
+  height: 6px;
+  width: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 91px);
+  line-height: 1.02;
+  letter-spacing: -5px;
+  max-width: 850px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #77777e;
+}
+
+.hero-description {
+  max-width: 550px;
+  margin-top: 27px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.btn {
+  padding: 14px 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  transition: .25s;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: white;
+  color: black;
+}
+
+.btn-primary:hover {
+  background: #d4d4d8;
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  border-color: var(--border);
+  color: white;
+  background: rgba(255,255,255,.025);
+}
+
+.btn-secondary:hover {
+  border-color: white;
+}
+
+/* INFO STRIP */
+
+.trust {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.trust-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.trust-item strong {
+  color: white;
+  margin-right: 7px;
+}
+
+/* GENERAL */
+
+section {
+  padding: 100px 0;
+}
+
+.section-label {
+  color: #aaaab2;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  max-width: 700px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 560px;
+  margin-top: 17px;
+  font-size: 14px;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 45px;
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,255,255,.4);
+  background: #19191d;
+}
+
+.service-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 20px;
+  margin-bottom: 23px;
+  color: white;
+}
+
+.service-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PROCESS */
+
+.process {
+  background: #101013;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 45px;
+}
+
+.process-card {
+  padding: 24px;
+  border-top: 1px solid #77777e;
+  background: rgba(255,255,255,.025);
+}
+
+.process-number {
+  color: #a1a1aa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.process-card h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.process-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* PRICING */
+
+.pricing-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.pricing-note {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 260px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 48px;
+}
+
+.price-card {
+  padding: 30px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.price-card.featured {
+  border: 1px solid #e4e4e7;
+  background: linear-gradient(150deg,#252529,#151518 70%);
+  box-shadow: 0 0 45px rgba(255,255,255,.045);
+}
+
+.popular {
+  position: absolute;
+  top: -13px;
+  right: 20px;
+  background: white;
+  color: black;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.plan-name {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.plan-description {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  min-height: 39px;
+}
+
+.price {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 24px 0 5px;
+}
+
+.price small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.price-caption {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.price-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 25px 0;
+}
+
+.features {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 28px;
+}
+
+.features li {
+  font-size: 12px;
+  color: #d4d4d8;
+  margin: 14px 0;
+}
+
+.features li::before {
+  content: "✓";
+  color: white;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.price-card .btn {
+  width: 100%;
+}
+
+.pricing-disclaimer {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+.maintenance {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 14px;
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.maintenance h3 {
+  font-size: 21px;
+}
+
+.maintenance p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+  max-width: 500px;
+}
+
+.maintenance-price {
+  font-size: 25px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-visual {
+  min-height: 350px;
+  background:
+    radial-gradient(circle at 70% 30%,rgba(255,255,255,.12),transparent 40%),
+    linear-gradient(145deg,#252529,#111114);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.about-logo {
+  font-size: clamp(65px,10vw,115px);
+  font-weight: 900;
+  letter-spacing: -8px;
+}
+
+.about-logo span {
+  color: #77777e;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.about-points {
+  margin-top: 25px;
+  display: grid;
+  gap: 13px;
+}
+
+.about-point {
+  font-size: 13px;
+  color: #dedee2;
+}
+
+.about-point span {
+  color: white;
+  margin-right: 10px;
+}
+
+/* FAQ */
+
+.faq {
+  background: #101013;
+}
+
+.faq-list {
+  margin-top: 40px;
+  max-width: 800px;
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+summary::after {
+  content: "+";
+  color: white;
+  font-size: 20px;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 15px;
+  max-width: 650px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(255,255,255,.10),transparent 40%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 65px 40px;
+  text-align: center;
+}
+
+.contact-box h2 {
+  font-size: clamp(33px,6vw,55px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.contact-box h2 span {
+  color: #9999a2;
+}
+
+.contact-box p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 470px;
+  margin: 20px auto 28px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-copy {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 25px 5%;
+    background: #111114;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 23px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .services-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero {
+    padding: 95px 0 85px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+}
+
+@media(max-width:480px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .maintenance {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .contact-box {
+    padding: 45px 20px;
+  }
+
+  .trust-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Hintergrund -->
-    <div class="background-glow"></div>
-    <div class="noise"></div>
-
-    <!-- NAVIGATION -->
-    <header class="header">
-        <nav class="navbar container">
-
-            <a href="#home" class="logo">
-                <span class="logo-icon">V</span>
-                VANTA<span class="registered">®</span>
-            </a>
-
-            <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
-                <span></span>
-                <span></span>
-            </button>
-
-            <div class="nav-links">
-                <a href="#leistungen">Leistungen</a>
-                <a href="#projekte">Projekte</a>
-                <a href="#about">Über uns</a>
-                <a href="#prozess">Ablauf</a>
-                <a href="#kontakt" class="nav-button">Projekt starten ↗</a>
-            </div>
-
-        </nav>
-    </header>
-
-
-    <!-- HERO -->
-    <main>
-
-    <section class="hero container" id="home">
-
-        <div class="hero-content reveal">
-
-            <div class="eyebrow">
-                <span class="status-dot"></span>
-                DIGITALES DESIGN AUS LEIPZIG
-            </div>
-
-            <h1>
-                Deine Marke.
-                <br>
-                <span class="gradient-text">Dein digitaler Auftritt.</span>
-            </h1>
-
-            <p class="hero-description">
-                Eine gute Website ist oft der erste Kontakt mit deinem Unternehmen.
-                Wir gestalten digitale Auftritte, die Persönlichkeit zeigen,
-                Vertrauen schaffen und dein Angebot verständlich machen.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#kontakt" class="button primary-button">
-                    Projekt besprechen
-                    <span>↗</span>
-                </a>
-
-                <a href="#projekte" class="button secondary-button">
-                    Arbeiten entdecken
-                    <span>↓</span>
-                </a>
-
-            </div>
-
-            <div class="hero-footnote">
-                <span class="footnote-line"></span>
-                DESIGN MIT IDEE. ENTWICKLUNG MIT ANSPRUCH.
-            </div>
-
-        </div>
-
-
-        <!-- WEBSITE MOCKUP -->
-
-        <div class="hero-visual reveal">
-
-            <div class="visual-glow"></div>
-
-            <div class="browser-window">
-
-                <div class="browser-bar">
-
-                    <div class="browser-controls">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-
-                    <div class="browser-address">
-                        www.your-next-site.de
-                    </div>
-
-                    <div class="browser-menu">•••</div>
-
-                </div>
-
-
-                <div class="mockup-website">
-
-                    <div class="mockup-navigation">
-
-                        <strong>ATELIER 09</strong>
-
-                        <div>
-                            STUDIO &nbsp;&nbsp; ABOUT &nbsp;&nbsp; CONTACT
-                        </div>
-
-                    </div>
-
-
-                    <div class="mockup-main">
-
-                        <div class="mockup-overlay"></div>
-
-                        <div class="mockup-text">
-
-                            <span>CREATIVE DESIGN STUDIO</span>
-
-                            <h2>
-                                Make your
-                                <br>
-                                presence matter.
-                            </h2>
-
-                            <a href="#projekte">DISCOVER MORE ↗</a>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="mockup-footer">
-
-                        <span>Independent creative studio</span>
-
-                        <span>SCROLL TO EXPLORE ↓</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="floating-card floating-top">
-                <span class="floating-icon">✳</span>
-                Individuelles Design
-            </div>
-
-            <div class="floating-card floating-bottom">
-                <span class="check-icon">✓</span>
-                Optimiert für alle Geräte
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- MARQUEE / CLAIM -->
-
-    <section class="marquee-section">
-
-        <div class="marquee-content">
-
-            <span>DESIGN</span>
-            <span class="marquee-star">✳</span>
-            <span>DEVELOPMENT</span>
-            <span class="marquee-star">✳</span>
-            <span>DIGITAL EXPERIENCES</span>
-            <span class="marquee-star">✳</span>
-            <span>DESIGN</span>
-            <span class="marquee-star">✳</span>
-
-        </div>
-
-    </section>
-
-
-    <!-- LEISTUNGEN -->
-
-    <section class="section container" id="leistungen">
-
-        <div class="section-heading reveal">
-
-            <div>
-
-                <div class="section-label">
-                    01 — WAS WIR MACHEN
-                </div>
-
-                <h2>
-                    Gute Ideen verdienen
-                    <br>
-                    einen starken Auftritt.
-                </h2>
-
-            </div>
-
-            <p>
-                Nicht jedes Unternehmen braucht dieselbe Website.
-                Deshalb steht bei uns nicht irgendein Design im Mittelpunkt,
-                sondern das, was dein Unternehmen besonders macht.
-            </p>
-
-        </div>
-
-
-        <div class="services-grid">
-
-
-            <article class="service-card reveal">
-
-                <div class="service-top">
-
-                    <div class="service-icon">✳</div>
-
-                    <span>01 / DESIGN</span>
-
-                </div>
-
-                <h3>Webdesign</h3>
-
-                <p>
-                    Ein moderner visueller Auftritt, der zu deinem Unternehmen
-                    passt. Mit durchdachten Farben, Typografie und einer
-                    klaren Gestaltung.
-                </p>
-
-                <a href="#kontakt" class="service-link">Mehr erfahren ↗</a>
-
-            </article>
-
-
-
-            <article class="service-card featured-service reveal">
-
-                <div class="service-top">
-
-                    <div class="service-icon">⌘</div>
-
-                    <span>02 / DEVELOPMENT</span>
-
-                </div>
-
-                <h3>Webentwicklung</h3>
-
-                <p>
-                    Wir setzen Ideen in funktionierende Websites um.
-                    Sauber strukturiert, übersichtlich aufgebaut und
-                    mit Liebe zum Detail.
-                </p>
-
-                <a href="#kontakt" class="service-link">Mehr erfahren ↗</a>
-
-            </article>
-
-
-
-            <article class="service-card reveal">
-
-                <div class="service-top">
-
-                    <div class="service-icon">◫</div>
-
-                    <span>03 / RESPONSIVE</span>
-
-                </div>
-
-                <h3>Responsive Design</h3>
-
-                <p>
-                    Deine Website soll überall überzeugen.
-                    Deshalb achten wir auf eine angenehme Nutzung
-                    auf Smartphones, Tablets und Computern.
-                </p>
-
-                <a href="#kontakt" class="service-link">Mehr erfahren ↗</a>
-
-            </article>
-
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJEKTE -->
-
-    <section class="projects-section" id="projekte">
-
-        <div class="container">
-
-            <div class="section-heading reveal">
-
-                <div>
-
-                    <div class="section-label">
-                        02 — AUSGEWÄHLTE KONZEPTE
-                    </div>
-
-                    <h2>
-                        So könnte dein
-                        <br>
-                        digitaler Auftritt aussehen.
-                    </h2>
-
-                </div>
-
-                <p>
-                    Unterschiedliche Branchen brauchen unterschiedliche
-                    Lösungen. Hier findest du einige visuelle
-                    Designkonzepte von VANTA.
-                </p>
-
-            </div>
-
-
-            <div class="projects-grid">
-
-
-                <!-- RESTAURANT -->
-
-                <article class="project-card project-large reveal">
-
-                    <a href="#kontakt" class="project-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85"
-                            alt="Elegantes Restaurant mit hochwertigem Essen"
-                            loading="lazy"
-                        >
-
-                        <div class="project-image-overlay">
-
-                            <span>DEMO KONZEPT / 01</span>
-
-                            <h3>
-                                GUTES ESSEN.
-                                <br>
-                                GUTER EINDRUCK.
-                            </h3>
-
-                            <span class="project-arrow">↗</span>
-
-                        </div>
-
-                    </a>
-
-                    <div class="project-information">
-
-                        <div>
-                            <h4>Maison — Restaurant</h4>
-                            <p>Gastronomie · Elegant · Editorial</p>
-                        </div>
-
-                        <span>01</span>
-
-                    </div>
-
-                </article>
-
-
-
-                <!-- HANDWERK -->
-
-                <article class="project-card reveal">
-
-                    <a href="#kontakt" class="project-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85"
-                            alt="Handwerker bei der Arbeit"
-                            loading="lazy"
-                        >
-
-                        <div class="project-image-overlay">
-
-                            <span>DEMO KONZEPT / 02</span>
-
-                            <h3>
-                                HANDWERK,
-                                <br>
-                                DAS VERTRAUEN SCHAFFT.
-                            </h3>
-
-                            <span class="project-arrow">↗</span>
-
-                        </div>
-
-                    </a>
-
-                    <div class="project-information">
-
-                        <div>
-                            <h4>Werkraum — Handwerk</h4>
-                            <p>Handwerk · Klar · Direkt</p>
-                        </div>
-
-                        <span>02</span>
-
-                    </div>
-
-                </article>
-
-
-
-                <!-- BEAUTY -->
-
-                <article class="project-card reveal">
-
-                    <a href="#kontakt" class="project-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1100&q=85"
-                            alt="Moderner und heller Salon"
-                            loading="lazy"
-                        >
-
-                        <div class="project-image-overlay">
-
-                            <span>DEMO KONZEPT / 03</span>
-
-                            <h3>
-                                RAUM FÜR
-                                <br>
-                                DEINEN STIL.
-                            </h3>
-
-                            <span class="project-arrow">↗</span>
-
-                        </div>
-
-                    </a>
-
-                    <div class="project-information">
-
-                        <div>
-                            <h4>Studio Form — Beauty</h4>
-                            <p>Beauty · Minimal · Modern</p>
-                        </div>
-
-                        <span>03</span>
-
-                    </div>
-
-                </article>
-
-
-            </div>
-
-            <p class="project-disclaimer">
-                Hinweis: Die gezeigten Projekte sind fiktive Designkonzepte
-                und keine abgeschlossenen Kundenaufträge.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT -->
-
-    <section class="section container about-section" id="about">
-
-        <div class="about-visual reveal">
-
-            <div class="about-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
-                    alt="Helles, modernes Arbeitsstudio"
-                    loading="lazy"
-                >
-
-                <div class="about-image-caption">
-                    IDEAS INTO DIGITAL EXPERIENCES.
-                </div>
-
-            </div>
-
-            <div class="about-decoration"></div>
-
-        </div>
-
-
-        <div class="about-content reveal">
-
-            <div class="section-label">
-                03 — DER GEDANKE DAHINTER
-            </div>
-
-            <h2>
-                Digital muss nicht
-                <span class="gradient-text">unpersönlich</span>
-                sein.
-            </h2>
-
-            <p>
-                Wir glauben, dass eine gute Website mehr leisten sollte,
-                als Informationen aufzulisten.
-            </p>
-
-            <p>
-                Sie sollte zeigen, wofür ein Unternehmen steht.
-                Sie sollte sich einfach anfühlen, Fragen beantworten
-                und Besuchern ein gutes Gefühl geben.
-            </p>
-
-            <p>
-                Genau darauf legen wir bei VANTA Wert:
-                auf klare Kommunikation, durchdachte Gestaltung
-                und Lösungen, die wirklich zum jeweiligen Unternehmen passen.
-            </p>
-
-            <a href="#kontakt" class="text-arrow">
-                Lass uns über deine Idee sprechen ↗
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROZESS -->
-
-    <section class="process-section" id="prozess">
-
-        <div class="container">
-
-            <div class="section-heading reveal">
-
-                <div>
-
-                    <div class="section-label">
-                        04 — UNSER ABLAUF
-                    </div>
-
-                    <h2>
-                        Von der ersten Idee
-                        <br>
-                        bis zur fertigen Website.
-                    </h2>
-
-                </div>
-
-                <p>
-                    Ein gutes Ergebnis entsteht durch Kommunikation.
-                    Deshalb halten wir den Prozess bewusst einfach
-                    und transparent.
-                </p>
-
-            </div>
-
-
-            <div class="process-list">
-
-
-                <div class="process-item reveal">
-
-                    <span class="process-number">01</span>
-
-                    <div>
-                        <h3>Erst einmal kennenlernen.</h3>
-
-                        <p>
-                            Wir sprechen über dein Unternehmen,
-                            deine Vorstellungen und die Menschen,
-                            die du erreichen möchtest.
-                        </p>
-                    </div>
-
-                    <span class="process-arrow">↗</span>
-
-                </div>
-
-
-
-                <div class="process-item reveal">
-
-                    <span class="process-number">02</span>
-
-                    <div>
-                        <h3>Eine passende Richtung finden.</h3>
-
-                        <p>
-                            Wir entwickeln ein Konzept für Aufbau,
-                            Inhalte und Gestaltung. Du bekommst
-                            einen Eindruck vom möglichen Ergebnis.
-                        </p>
-                    </div>
-
-                    <span class="process-arrow">↗</span>
-
-                </div>
-
-
-
-                <div class="process-item reveal">
-
-                    <span class="process-number">03</span>
-
-                    <div>
-                        <h3>Gemeinsam fertigstellen.</h3>
-
-                        <p>
-                            Nach Feedback und Abstimmung wird
-                            die Website umgesetzt, getestet
-                            und für die Veröffentlichung vorbereitet.
-                        </p>
-                    </div>
-
-                    <span class="process-arrow">↗</span>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- KONTAKT -->
-
-    <section class="contact-section" id="kontakt">
-
-        <div class="container contact-container reveal">
-
-            <div class="contact-content">
-
-                <div class="section-label">
-                    05 — DER NÄCHSTE SCHRITT
-                </div>
-
-                <h2>
-                    Eine gute Idee
-                    <br>
-                    verdient eine
-                    <br>
-                    <span class="gradient-text">gute Website.</span>
-                </h2>
-
-                <p>
-                    Du hast ein Unternehmen und möchtest deinen
-                    Online-Auftritt verbessern? Dann erzähl uns
-                    ein wenig davon. Ganz unverbindlich.
-                </p>
-
-            </div>
-
-
-            <div class="contact-box">
-
-                <span class="contact-overline">
-                    KONTAKTIERE VANTA
-                </span>
-
-                <h3>
-                    Lass uns etwas
-                    <br>
-                    Gutes gestalten.
-                </h3>
-
-                <a
-                    href="mailto:DEINE-EMAIL@BEISPIEL.DE"
-                    class="contact-email"
-                >
-                    DEINE-EMAIL@BEISPIEL.DE
-                    <span>↗</span>
-                </a>
-
-                <div class="contact-divider"></div>
-
-                <span class="contact-note">
-                    Persönlich. Unkompliziert. Ohne Verpflichtung.
-                </span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-        <div class="container">
-
-            <div class="footer-main">
-
-                <a href="#home" class="logo">
-                    <span class="logo-icon">V</span>
-                    VANTA<span class="registered">®</span>
-                </a>
-
-                <p>
-                    Digitale Auftritte mit Charakter.
-                    <br>
-                    Ideen aus Leipzig.
-                </p>
-
-                <a href="#home" class="back-to-top">
-                    ZURÜCK NACH OBEN ↑
-                </a>
-
-            </div>
-
-
-            <div class="footer-bottom">
-
-                <span>
-                    © <span id="year"></span> VANTA Studio
-                </span>
-
-                <div class="footer-links">
-
-                    <a href="mailto:DEINE-EMAIL@BEISPIEL.DE">Kontakt</a>
-
-                    <a href="impressum.html">Impressum</a>
-
-                    <a href="datenschutz.html">Datenschutz</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </footer>
-
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="logo">VANTA<span>.</span></a>
+
+<button class="menu-button" id="menuButton"
+aria-label="Menü öffnen" aria-expanded="false">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#services">Leistungen</a>
+<a href="#process">Ablauf</a>
+<a href="#pricing">Preise</a>
+<a href="#about">Über VANTA</a>
+<a href="#contact" class="nav-cta">Projekt anfragen ↗</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="eyebrow">
+<span class="dot"></span>
+DIGITAL DESIGN STUDIO
+</div>
+
+<h1>
+Dein Unternehmen.<br>
+Ein <span>starker</span><br>
+Online-Auftritt.
+</h1>
+
+<p class="hero-description">
+Wir gestalten moderne, individuelle Websites für Unternehmen,
+die online professionell auftreten und einen bleibenden Eindruck
+hinterlassen möchten.
+</p>
+
+<div class="hero-actions">
+<a href="#contact" class="btn btn-primary">Projekt starten ↗</a>
+<a href="#pricing" class="btn btn-secondary">Preise entdecken ↓</a>
+</div>
+
+</div>
+</section>
+
+<div class="trust">
+<div class="container trust-inner">
+<div class="trust-item"><strong>01.</strong> Individuelles Design</div>
+<div class="trust-item"><strong>02.</strong> Mobile optimiert</div>
+<div class="trust-item"><strong>03.</strong> Transparente Preise</div>
+<div class="trust-item"><strong>04.</strong> Persönlicher Kontakt</div>
+</div>
+</div>
+
+<section id="services">
+<div class="container">
+
+<div class="section-label">Was wir machen</div>
+<h2 class="section-title">Mehr als nur eine<br>schöne Website.</h2>
+
+<p class="section-description">
+Ein guter Online-Auftritt verbindet modernes Design mit
+Übersichtlichkeit und einer klaren Nutzerführung.
+</p>
+
+<div class="services-grid">
+
+<article class="service-card">
+<div class="service-icon">✳</div>
+<h3>Webdesign</h3>
+<p>Individuelle Designs, die zu deinem Unternehmen, deiner Marke und deiner Zielgruppe passen.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">▣</div>
+<h3>Responsive Design</h3>
+<p>Deine Website funktioniert auf Smartphones, Tablets und Desktop-Bildschirmen.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">↗</div>
+<h3>Online-Präsenz</h3>
+<p>Eine klare Darstellung deiner Leistungen, Kontaktmöglichkeiten und Unternehmensinformationen.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="process" id="process">
+<div class="container">
+
+<div class="section-label">Der Ablauf</div>
+<h2 class="section-title">Von der Idee bis<br>zur fertigen Website.</h2>
+
+<div class="process-grid">
+
+<article class="process-card">
+<div class="process-number">STEP 01</div>
+<h3>Kennenlernen</h3>
+<p>Wir besprechen dein Unternehmen, deine Wünsche und deine Ziele.</p>
+</article>
+
+<article class="process-card">
+<div class="process-number">STEP 02</div>
+<h3>Konzept & Design</h3>
+<p>Wir entwickeln ein passendes Design und stimmen es mit dir ab.</p>
+</article>
+
+<article class="process-card">
+<div class="process-number">STEP 03</div>
+<h3>Entwicklung</h3>
+<p>Deine Website wird umgesetzt, getestet und für mobile Geräte optimiert.</p>
+</article>
+
+<article class="process-card">
+<div class="process-number">STEP 04</div>
+<h3>Veröffentlichung</h3>
+<p>Nach deiner Freigabe wird die fertige Website veröffentlicht.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+
+<div class="pricing-heading">
+<div>
+<div class="section-label">Investition</div>
+<h2 class="section-title">Klare Preise.<br>Keine Überraschungen.</h2>
+</div>
+<p class="pricing-note">
+Wähle das passende Paket für dein Unternehmen.
+Individuelle Anforderungen besprechen wir persönlich.
+</p>
+</div>
+
+<div class="pricing-grid">
+
+<article class="price-card">
+<div class="plan-name">STARTER</div>
+<p class="plan-description">Für kleine Unternehmen und einen professionellen Einstieg.</p>
+<div class="price">199 €</div>
+<div class="price-caption">Einmaliger Beispielpreis</div>
+<div class="price-divider"></div>
+<ul class="features">
+<li>Individuelles Grunddesign</li>
+<li>Bis zu 3 Inhaltsbereiche/Seiten</li>
+<li>Mobile Optimierung</li>
+<li>Kontaktmöglichkeiten</li>
+<li>SEO-Grundeinstellungen</li>
+<li>Eine Korrekturrunde</li>
+</ul>
+<a href="#contact" class="btn btn-secondary">Starter anfragen ↗</a>
+</article>
+
+<article class="price-card featured">
+<div class="popular">BELIEBT</div>
+<div class="plan-name">PROFESSIONAL</div>
+<p class="plan-description">Für Unternehmen, die online stärker auftreten möchten.</p>
+<div class="price">349 €</div>
+<div class="price-caption">Einmaliger Beispielpreis</div>
+<div class="price-divider"></div>
+<ul class="features">
+<li>Individuelles Premium-Design</li>
+<li>Bis zu 5 Inhaltsseiten</li>
+<li>Mobile Optimierung</li>
+<li>Kontaktformular nach Absprache</li>
+<li>SEO-Grundeinstellungen</li>
+<li>Animationen und Effekte</li>
+<li>Zwei Korrekturrunden</li>
+</ul>
+<a href="#contact" class="btn btn-primary">Professional anfragen ↗</a>
+</article>
+
+<article class="price-card">
+<div class="plan-name">PREMIUM</div>
+<p class="plan-description">Für umfangreichere Websites mit individuellen Anforderungen.</p>
+<div class="price">549 €</div>
+<div class="price-caption">Einmaliger Beispielpreis</div>
+<div class="price-divider"></div>
+<ul class="features">
+<li>Individuelles Premium-Konzept</li>
+<li>Bis zu 8 Inhaltsseiten</li>
+<li>Mobile Optimierung</li>
+<li>Individuelle Design-Elemente</li>
+<li>SEO-Grundeinstellungen</li>
+<li>Erweiterte Animationen</li>
+<li>Drei Korrekturrunden</li>
+</ul>
+<a href="#contact" class="btn btn-secondary">Premium anfragen ↗</a>
+</article>
+
+</div>
+
+<p class="pricing-disclaimer">
+Alle Beträge sind unverbindliche Orientierungspreise.
+Der endgültige Preis wird vor Projektbeginn individuell vereinbart.
+Domain, Hosting, kostenpflichtige Dienste, zusätzliche Funktionen
+und spätere Änderungen sind nicht automatisch enthalten.
+Die steuerliche Behandlung wird im konkreten Angebot geklärt.
+</p>
+
+<div class="maintenance">
+<div>
+<h3>Website-Pflege</h3>
+<p>Auf Wunsch vereinbaren wir regelmäßige Aktualisierungen und kleinere Anpassungen. Der genaue Umfang wird vorher festgelegt.</p>
+</div>
+<div class="maintenance-price">ab 19 €/Monat</div>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container about-grid">
+
+<div class="about-visual">
+<div class="about-logo">V<span>.</span></div>
+</div>
+
+<div>
+<div class="section-label">Über VANTA</div>
+<h2 class="section-title">Digital denken.<br>Modern gestalten.</h2>
+
+<p class="about-text">
+VANTA steht für einen modernen und unkomplizierten Ansatz im Webdesign.
+Unser Ziel ist es, Unternehmen dabei zu helfen, sich professionell
+im Internet zu präsentieren.
+</p>
+
+<div class="about-points">
+<div class="about-point"><span>✓</span> Klare Kommunikation</div>
+<div class="about-point"><span>✓</span> Individuelle Gestaltung</div>
+<div class="about-point"><span>✓</span> Transparente Zusammenarbeit</div>
+<div class="about-point"><span>✓</span> Moderne Technologien</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="faq">
+<div class="container">
+
+<div class="section-label">FAQ</div>
+<h2 class="section-title">Häufige Fragen.</h2>
+
+<div class="faq-list">
+
+<details>
+<summary>Wie lange dauert eine Website?</summary>
+<p>Die Dauer hängt vom Umfang des Projekts und den bereitgestellten Inhalten ab. Einen Zeitplan vereinbaren wir vor Projektbeginn.</p>
+</details>
+
+<details>
+<summary>Kann ich Änderungen wünschen?</summary>
+<p>Ja. Jedes Paket enthält eine festgelegte Anzahl an Korrekturrunden. Weitere Änderungen können separat vereinbart werden.</p>
+</details>
+
+<details>
+<summary>Sind Domain und Hosting enthalten?</summary>
+<p>Nein, diese Kosten sind grundsätzlich separat. Wir besprechen gemeinsam, welche Lösung für dein Unternehmen passt.</p>
+</details>
+
+<details>
+<summary>Muss ich direkt etwas bezahlen?</summary>
+<p>Zunächst besprechen wir deine Wünsche und erstellen ein konkretes Angebot. Zahlungsbedingungen werden vor Beginn der Arbeit vereinbart.</p>
+</details>
+
+<details>
+<summary>Kann ich meine Website später selbst bearbeiten?</summary>
+<p>Das hängt von der technischen Umsetzung ab. Möglichkeiten zur späteren Bearbeitung werden vorab besprochen.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="contact-box">
+
+<div class="section-label">LET'S BUILD SOMETHING</div>
+
+<h2>Bereit für deinen<br><span>neuen Auftritt?</span></h2>
+
+<p>
+Du hast eine Idee oder möchtest deinen Online-Auftritt verbessern?
+Wir freuen uns auf deine Anfrage.
+</p>
+
+<a href="mailto:DEINE-EMAIL@BEISPIEL.DE?subject=Website-Anfrage%20VANTA"
+class="btn btn-primary">Kontakt aufnehmen ↗</a>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+
+<a href="#home" class="logo">VANTA<span>.</span></a>
+
+<div class="footer-copy">
+© <span id="year"></span> VANTA. Alle Rechte vorbehalten.
+</div>
+
+<div class="footer-links">
+<a href="impressum.html">Impressum</a>
+<a href="datenschutz.html">Datenschutz</a>
+</div>
+
+</div>
+</footer>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
 
 </body>
 </html>
