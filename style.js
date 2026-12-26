@@ -1,122 +1,261 @@
 
-/* JAVASCRIPT EFFECTS */
+/* =========================================
+   VANTA® — INTERACTIVE EXPERIENCE
+   script.js
+========================================= */
 
-.header.scrolled {
-    background: rgba(8, 9, 13, 0.95);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+
+/* 01 — ELEMENTE */
+
+const header = document.querySelector(".header");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+const revealElements = document.querySelectorAll(".reveal");
+const footerYear = document.querySelector("#year");
+
+
+/* 02 — MOBILES MENÜ */
+
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen =
+            menuToggle.getAttribute("aria-expanded") === "true";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(!isOpen)
+        );
+
+        navLinks.classList.toggle("open", !isOpen);
+
+    });
+
+
+    // Menü schließen, wenn ein Link angeklickt wird
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            navLinks.classList.remove("open");
+
+        });
+
+    });
+
+
+    // Menü schließen, wenn Escape gedrückt wird
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            navLinks.classList.remove("open");
+
+        }
+
+    });
+
 }
 
-/* MOBILE MENU BUTTON */
 
-.menu-toggle {
-    display: none;
-    width: 40px;
-    height: 40px;
+/* 03 — HEADER BEIM SCROLLEN */
 
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+function updateHeader() {
 
-    cursor: pointer;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-}
+    if (!header) return;
 
-.menu-toggle span {
-    display: block;
-    width: 19px;
-    height: 2px;
-    background: white;
-    transition: 0.3s;
-}
+    if (window.scrollY > 30) {
 
-.menu-toggle.active span:first-child {
-    transform: translateY(7px) rotate(45deg);
-}
+        header.classList.add("scrolled");
 
-.menu-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
+    } else {
 
-.menu-toggle.active span:last-child {
-    transform: translateY(-7px) rotate(-45deg);
-}
+        header.classList.remove("scrolled");
 
-/* SCROLL REVEAL */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* MOBILE NAVIGATION */
-
-@media (max-width: 650px) {
-
-    .menu-toggle {
-        display: flex;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: 75px;
-        left: 5%;
-        right: 5%;
-
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        padding: 10px 20px;
-
-        background: rgba(15, 16, 25, 0.97);
-        backdrop-filter: blur(25px);
-
-        border: 1px solid var(--border);
-        border-radius: 14px;
-
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-
-        transition: 0.3s;
-    }
-
-    .nav-links.active {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 15px 5px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links li:last-child a {
-        border-bottom: none;
     }
 
 }
 
-@media (prefers-reduced-motion: reduce) {
+window.addEventListener("scroll", updateHeader, {
+    passive: true
+});
 
-    .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+updateHeader();
+
+
+/* 04 — SCROLL ANIMATIONEN */
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+
+    revealElements.forEach(element => {
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("is-visible");
+
+    });
 
 }
+
+
+/* 05 — FOOTER JAHR */
+
+if (footerYear) {
+
+    footerYear.textContent = new Date().getFullYear();
+
+}
+
+
+/* 06 — SMOOTH SCROLL FÜR INTERNE LINKS */
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        const targetId = link.getAttribute("href");
+
+        if (!targetId || targetId === "#") return;
+
+        const target = document.querySelector(targetId);
+
+        if (!target) return;
+
+        event.preventDefault();
+
+        target.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start"
+        });
+
+    });
+
+});
+
+
+/* 07 — PROJEKTKARTEN */
+
+const projectCards = document.querySelectorAll(".project-card");
+
+projectCards.forEach(card => {
+
+    const image = card.querySelector(".project-image img");
+
+    if (!image) return;
+
+    card.addEventListener("mouseenter", () => {
+
+        image.style.filter = "saturate(1.05)";
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        image.style.filter = "";
+
+    });
+
+});
+
+
+/* 08 — BUTTON FEEDBACK */
+
+const actionButtons = document.querySelectorAll(
+    ".primary-button, .nav-button"
+);
+
+actionButtons.forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+
+        button.style.willChange = "transform";
+
+    });
+
+    button.addEventListener("mouseleave", () => {
+
+        button.style.willChange = "auto";
+
+    });
+
+});
+
+
+/* 09 — BILDER LADESTATUS */
+
+const images = document.querySelectorAll("img");
+
+images.forEach(image => {
+
+    image.addEventListener("error", () => {
+
+        image.style.opacity = "0.35";
+
+    });
+
+    image.addEventListener("load", () => {
+
+        image.style.opacity = "1";
+
+    });
+
+});
+
+
+/* 10 — SEITENSTART */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    document.body.classList.add("page-loaded");
+
+});
+
+console.log("VANTA® — Website erfolgreich geladen.");
