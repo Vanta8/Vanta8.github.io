@@ -4,324 +4,710 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Wir entwickeln moderne, individuelle Websites für Unternehmen.">
+    <meta name="theme-color" content="#0b0b10">
+    <meta name="description" content="VANTA gestaltet moderne, individuelle Websites für Unternehmen. Entdecke digitales Design mit Charakter.">
 
     <title>VANTA® – Digital Experiences</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
+    <!-- Hintergrund -->
+    <div class="background-glow"></div>
+    <div class="noise"></div>
+
     <!-- NAVIGATION -->
-
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar container">
 
-            <a href="#" class="logo">
-                VANTA<span>.</span>
+            <a href="#home" class="logo">
+                <span class="logo-icon">V</span>
+                VANTA<span class="registered">®</span>
             </a>
 
-            <ul class="nav-links">
-                <li><a href="#leistungen">Leistungen</a></li>
-                <li><a href="#projekte">Projekte</a></li>
-                <li><a href="#prozess">Ablauf</a></li>
-                <li><a href="#kontakt">Kontakt</a></li>
-            </ul>
+            <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
 
-            <a href="#kontakt" class="nav-button">
-                Projekt starten <span>↗</span>
-            </a>
+            <div class="nav-links">
+                <a href="#leistungen">Leistungen</a>
+                <a href="#projekte">Projekte</a>
+                <a href="#about">Über uns</a>
+                <a href="#prozess">Ablauf</a>
+                <a href="#kontakt" class="nav-button">Projekt starten ↗</a>
+            </div>
 
         </nav>
     </header>
 
 
-    <!-- HERO SECTION -->
-
+    <!-- HERO -->
     <main>
 
-        <section class="hero">
+    <section class="hero container" id="home">
 
-            <div class="hero-content">
+        <div class="hero-content reveal">
 
-                <div class="hero-badge">
-                    <span class="status-dot"></span>
-                    DIGITALE ERLEBNISSE. NEU GEDACHT.
-                </div>
-
-                <h1>
-                    WEBSITES,<br>
-                    DIE <span>WIRKEN.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Wir verwandeln digitale Ideen in beeindruckende
-                    Websites. Modernes Design, starke Performance
-                    und ein Auftritt, der im Gedächtnis bleibt.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#kontakt" class="button-primary">
-                        Projekt anfragen ↗
-                    </a>
-
-                    <a href="#projekte" class="button-secondary">
-                        Unsere Arbeit entdecken ↓
-                    </a>
-                </div>
-
-                <div class="hero-stats">
-
-                    <div class="stat">
-                        <h3>100%</h3>
-                        <p>Individuelles Design</p>
-                    </div>
-
-                    <div class="stat">
-                        <h3>24/7</h3>
-                        <p>Online präsent</p>
-                    </div>
-
-                    <div class="stat">
-                        <h3>∞</h3>
-                        <p>Kreative Möglichkeiten</p>
-                    </div>
-
-                </div>
-
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                DIGITALES DESIGN AUS LEIPZIG
             </div>
 
-            <div class="hero-visual">
-                <div class="visual-glow"></div>
+            <h1>
+                Deine Marke.
+                <br>
+                <span class="gradient-text">Dein digitaler Auftritt.</span>
+            </h1>
 
-                <div class="visual-card">
+            <p class="hero-description">
+                Eine gute Website ist oft der erste Kontakt mit deinem Unternehmen.
+                Wir gestalten digitale Auftritte, die Persönlichkeit zeigen,
+                Vertrauen schaffen und dein Angebot verständlich machen.
+            </p>
 
-                    <div class="visual-top">
-                        <span>VANTA® STUDIO</span>
-                        <span>● LIVE</span>
-                    </div>
+            <div class="hero-buttons">
 
-                    <div class="visual-main">
-                        <div class="visual-label">
-                            DIGITAL DESIGN / 2026
-                        </div>
+                <a href="#kontakt" class="button primary-button">
+                    Projekt besprechen
+                    <span>↗</span>
+                </a>
 
-                        <h2>
-                            Your brand.<br>
-                            Your digital<br>
-                            <span>future.</span>
-                        </h2>
-
-                        <div class="visual-line"></div>
-
-                        <p>
-                            WE CREATE DIGITAL EXPERIENCES
-                        </p>
-                    </div>
-
-                    <div class="visual-bottom">
-                        <span>DESIGNED TO IMPACT</span>
-                        <span>01 — 04</span>
-                    </div>
-
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- TRUST SECTION -->
-
-        <section class="trust">
-            <p>GEMACHT FÜR UNTERNEHMEN MIT ANSPRUCH.</p>
-
-            <div class="trust-items">
-                <span>LOCAL BUSINESS</span>
-                <span>STARTUPS</span>
-                <span>BRANDS</span>
-                <span>CREATORS</span>
-            </div>
-        </section>
-
-
-        <!-- SERVICES -->
-
-        <section class="services section" id="leistungen">
-
-            <div class="section-heading">
-                <span class="eyebrow">01 / WAS WIR MACHEN</span>
-
-                <h2>
-                    DIGITALER AUFTRITT.<br>
-                    <span>NEUES LEVEL.</span>
-                </h2>
-
-                <p>
-                    Alles, was dein Unternehmen für einen
-                    überzeugenden digitalen Auftritt braucht.
-                </p>
-            </div>
-
-            <div class="service-grid">
-
-                <article class="service-card">
-                    <span class="service-number">01</span>
-                    <div class="service-icon">✳</div>
-                    <h3>Webdesign</h3>
-                    <p>
-                        Individuelle Designs, die deine Marke
-                        professionell und einzigartig präsentieren.
-                    </p>
-                    <a href="#kontakt">Mehr erfahren ↗</a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-number">02</span>
-                    <div class="service-icon">⌘</div>
-                    <h3>Webentwicklung</h3>
-                    <p>
-                        Moderne, schnelle und technisch saubere
-                        Websites für alle Bildschirmgrößen.
-                    </p>
-                    <a href="#kontakt">Mehr erfahren ↗</a>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-number">03</span>
-                    <div class="service-icon">◈</div>
-                    <h3>Responsive Design</h3>
-                    <p>
-                        Perfekte Darstellung auf Smartphone,
-                        Tablet und Desktop.
-                    </p>
-                    <a href="#kontakt">Mehr erfahren ↗</a>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-
-        <section class="projects section" id="projekte">
-
-            <div class="section-heading">
-                <span class="eyebrow">02 / AUSGEWÄHLTE ARBEITEN</span>
-
-                <h2>
-                    DESIGN MIT<br>
-                    <span>CHARAKTER.</span>
-                </h2>
-
-                <p>
-                    Digitale Konzepte, die aus Besuchern
-                    interessierte Kunden machen sollen.
-                </p>
-            </div>
-
-            <div class="project-grid">
-
-                <article class="project-card project-large">
-                    <div class="project-image project-one">
-                        <span>01 / BRAND EXPERIENCE</span>
-                        <h3>MONO<br>STUDIO.</h3>
-                    </div>
-                    <div class="project-info">
-                        <h3>MONO® – Creative Studio</h3>
-                        <span>Webdesign · Branding</span>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image project-two">
-                        <span>02 / LOCAL BUSINESS</span>
-                        <h3>PURE<br>BARBER.</h3>
-                    </div>
-                    <div class="project-info">
-                        <h3>PURE – Barber Concept</h3>
-                        <span>Webdesign · Development</span>
-                    </div>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROCESS -->
-
-        <section class="process section" id="prozess">
-
-            <div class="section-heading">
-                <span class="eyebrow">03 / UNSER PROZESS</span>
-
-                <h2>
-                    VON DER IDEE<br>
-                    <span>ZUM ERGEBNIS.</span>
-                </h2>
-            </div>
-
-            <div class="process-list">
-
-                <div class="process-item">
-                    <span>01</span>
-                    <h3>Erstgespräch</h3>
-                    <p>Wir lernen dein Unternehmen und deine Ziele kennen.</p>
-                </div>
-
-                <div class="process-item">
-                    <span>02</span>
-                    <h3>Konzeption</h3>
-                    <p>Wir entwickeln eine passende digitale Strategie.</p>
-                </div>
-
-                <div class="process-item">
-                    <span>03</span>
-                    <h3>Design & Entwicklung</h3>
-                    <p>Deine Website nimmt Schritt für Schritt Gestalt an.</p>
-                </div>
-
-                <div class="process-item">
-                    <span>04</span>
-                    <h3>Launch</h3>
-                    <p>Nach Prüfung und Freigabe geht deine Website online.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-
-        <section class="contact section" id="kontakt">
-
-            <div class="contact-content">
-
-                <span class="eyebrow">04 / DEIN NÄCHSTER SCHRITT</span>
-
-                <h2>
-                    BEREIT FÜR<br>
-                    <span>ETWAS NEUES?</span>
-                </h2>
-
-                <p>
-                    Lass uns gemeinsam einen digitalen Auftritt
-                    entwickeln, der dein Unternehmen nach vorne bringt.
-                </p>
-
-                <a href="mailto:Friedrich.Stelzer8@aol.com" class="button-primary">
-                    Jetzt Kontakt aufnehmen ↗
+                <a href="#projekte" class="button secondary-button">
+                    Arbeiten entdecken
+                    <span>↓</span>
                 </a>
 
             </div>
 
-            <div class="contact-decoration">V.</div>
+            <div class="hero-footnote">
+                <span class="footnote-line"></span>
+                DESIGN MIT IDEE. ENTWICKLUNG MIT ANSPRUCH.
+            </div>
 
-        </section>
+        </div>
+
+
+        <!-- WEBSITE MOCKUP -->
+
+        <div class="hero-visual reveal">
+
+            <div class="visual-glow"></div>
+
+            <div class="browser-window">
+
+                <div class="browser-bar">
+
+                    <div class="browser-controls">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="browser-address">
+                        www.your-next-site.de
+                    </div>
+
+                    <div class="browser-menu">•••</div>
+
+                </div>
+
+
+                <div class="mockup-website">
+
+                    <div class="mockup-navigation">
+
+                        <strong>ATELIER 09</strong>
+
+                        <div>
+                            STUDIO &nbsp;&nbsp; ABOUT &nbsp;&nbsp; CONTACT
+                        </div>
+
+                    </div>
+
+
+                    <div class="mockup-main">
+
+                        <div class="mockup-overlay"></div>
+
+                        <div class="mockup-text">
+
+                            <span>CREATIVE DESIGN STUDIO</span>
+
+                            <h2>
+                                Make your
+                                <br>
+                                presence matter.
+                            </h2>
+
+                            <a href="#projekte">DISCOVER MORE ↗</a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mockup-footer">
+
+                        <span>Independent creative studio</span>
+
+                        <span>SCROLL TO EXPLORE ↓</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-top">
+                <span class="floating-icon">✳</span>
+                Individuelles Design
+            </div>
+
+            <div class="floating-card floating-bottom">
+                <span class="check-icon">✓</span>
+                Optimiert für alle Geräte
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MARQUEE / CLAIM -->
+
+    <section class="marquee-section">
+
+        <div class="marquee-content">
+
+            <span>DESIGN</span>
+            <span class="marquee-star">✳</span>
+            <span>DEVELOPMENT</span>
+            <span class="marquee-star">✳</span>
+            <span>DIGITAL EXPERIENCES</span>
+            <span class="marquee-star">✳</span>
+            <span>DESIGN</span>
+            <span class="marquee-star">✳</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEISTUNGEN -->
+
+    <section class="section container" id="leistungen">
+
+        <div class="section-heading reveal">
+
+            <div>
+
+                <div class="section-label">
+                    01 — WAS WIR MACHEN
+                </div>
+
+                <h2>
+                    Gute Ideen verdienen
+                    <br>
+                    einen starken Auftritt.
+                </h2>
+
+            </div>
+
+            <p>
+                Nicht jedes Unternehmen braucht dieselbe Website.
+                Deshalb steht bei uns nicht irgendein Design im Mittelpunkt,
+                sondern das, was dein Unternehmen besonders macht.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <article class="service-card reveal">
+
+                <div class="service-top">
+
+                    <div class="service-icon">✳</div>
+
+                    <span>01 / DESIGN</span>
+
+                </div>
+
+                <h3>Webdesign</h3>
+
+                <p>
+                    Ein moderner visueller Auftritt, der zu deinem Unternehmen
+                    passt. Mit durchdachten Farben, Typografie und einer
+                    klaren Gestaltung.
+                </p>
+
+                <a href="#kontakt" class="service-link">Mehr erfahren ↗</a>
+
+            </article>
+
+
+
+            <article class="service-card featured-service reveal">
+
+                <div class="service-top">
+
+                    <div class="service-icon">⌘</div>
+
+                    <span>02 / DEVELOPMENT</span>
+
+                </div>
+
+                <h3>Webentwicklung</h3>
+
+                <p>
+                    Wir setzen Ideen in funktionierende Websites um.
+                    Sauber strukturiert, übersichtlich aufgebaut und
+                    mit Liebe zum Detail.
+                </p>
+
+                <a href="#kontakt" class="service-link">Mehr erfahren ↗</a>
+
+            </article>
+
+
+
+            <article class="service-card reveal">
+
+                <div class="service-top">
+
+                    <div class="service-icon">◫</div>
+
+                    <span>03 / RESPONSIVE</span>
+
+                </div>
+
+                <h3>Responsive Design</h3>
+
+                <p>
+                    Deine Website soll überall überzeugen.
+                    Deshalb achten wir auf eine angenehme Nutzung
+                    auf Smartphones, Tablets und Computern.
+                </p>
+
+                <a href="#kontakt" class="service-link">Mehr erfahren ↗</a>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJEKTE -->
+
+    <section class="projects-section" id="projekte">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <div class="section-label">
+                        02 — AUSGEWÄHLTE KONZEPTE
+                    </div>
+
+                    <h2>
+                        So könnte dein
+                        <br>
+                        digitaler Auftritt aussehen.
+                    </h2>
+
+                </div>
+
+                <p>
+                    Unterschiedliche Branchen brauchen unterschiedliche
+                    Lösungen. Hier findest du einige visuelle
+                    Designkonzepte von VANTA.
+                </p>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+
+                <!-- RESTAURANT -->
+
+                <article class="project-card project-large reveal">
+
+                    <a href="#kontakt" class="project-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85"
+                            alt="Elegantes Restaurant mit hochwertigem Essen"
+                            loading="lazy"
+                        >
+
+                        <div class="project-image-overlay">
+
+                            <span>DEMO KONZEPT / 01</span>
+
+                            <h3>
+                                GUTES ESSEN.
+                                <br>
+                                GUTER EINDRUCK.
+                            </h3>
+
+                            <span class="project-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+                    <div class="project-information">
+
+                        <div>
+                            <h4>Maison — Restaurant</h4>
+                            <p>Gastronomie · Elegant · Editorial</p>
+                        </div>
+
+                        <span>01</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- HANDWERK -->
+
+                <article class="project-card reveal">
+
+                    <a href="#kontakt" class="project-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85"
+                            alt="Handwerker bei der Arbeit"
+                            loading="lazy"
+                        >
+
+                        <div class="project-image-overlay">
+
+                            <span>DEMO KONZEPT / 02</span>
+
+                            <h3>
+                                HANDWERK,
+                                <br>
+                                DAS VERTRAUEN SCHAFFT.
+                            </h3>
+
+                            <span class="project-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+                    <div class="project-information">
+
+                        <div>
+                            <h4>Werkraum — Handwerk</h4>
+                            <p>Handwerk · Klar · Direkt</p>
+                        </div>
+
+                        <span>02</span>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- BEAUTY -->
+
+                <article class="project-card reveal">
+
+                    <a href="#kontakt" class="project-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1100&q=85"
+                            alt="Moderner und heller Salon"
+                            loading="lazy"
+                        >
+
+                        <div class="project-image-overlay">
+
+                            <span>DEMO KONZEPT / 03</span>
+
+                            <h3>
+                                RAUM FÜR
+                                <br>
+                                DEINEN STIL.
+                            </h3>
+
+                            <span class="project-arrow">↗</span>
+
+                        </div>
+
+                    </a>
+
+                    <div class="project-information">
+
+                        <div>
+                            <h4>Studio Form — Beauty</h4>
+                            <p>Beauty · Minimal · Modern</p>
+                        </div>
+
+                        <span>03</span>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+            <p class="project-disclaimer">
+                Hinweis: Die gezeigten Projekte sind fiktive Designkonzepte
+                und keine abgeschlossenen Kundenaufträge.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section container about-section" id="about">
+
+        <div class="about-visual reveal">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+                    alt="Helles, modernes Arbeitsstudio"
+                    loading="lazy"
+                >
+
+                <div class="about-image-caption">
+                    IDEAS INTO DIGITAL EXPERIENCES.
+                </div>
+
+            </div>
+
+            <div class="about-decoration"></div>
+
+        </div>
+
+
+        <div class="about-content reveal">
+
+            <div class="section-label">
+                03 — DER GEDANKE DAHINTER
+            </div>
+
+            <h2>
+                Digital muss nicht
+                <span class="gradient-text">unpersönlich</span>
+                sein.
+            </h2>
+
+            <p>
+                Wir glauben, dass eine gute Website mehr leisten sollte,
+                als Informationen aufzulisten.
+            </p>
+
+            <p>
+                Sie sollte zeigen, wofür ein Unternehmen steht.
+                Sie sollte sich einfach anfühlen, Fragen beantworten
+                und Besuchern ein gutes Gefühl geben.
+            </p>
+
+            <p>
+                Genau darauf legen wir bei VANTA Wert:
+                auf klare Kommunikation, durchdachte Gestaltung
+                und Lösungen, die wirklich zum jeweiligen Unternehmen passen.
+            </p>
+
+            <a href="#kontakt" class="text-arrow">
+                Lass uns über deine Idee sprechen ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROZESS -->
+
+    <section class="process-section" id="prozess">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <div class="section-label">
+                        04 — UNSER ABLAUF
+                    </div>
+
+                    <h2>
+                        Von der ersten Idee
+                        <br>
+                        bis zur fertigen Website.
+                    </h2>
+
+                </div>
+
+                <p>
+                    Ein gutes Ergebnis entsteht durch Kommunikation.
+                    Deshalb halten wir den Prozess bewusst einfach
+                    und transparent.
+                </p>
+
+            </div>
+
+
+            <div class="process-list">
+
+
+                <div class="process-item reveal">
+
+                    <span class="process-number">01</span>
+
+                    <div>
+                        <h3>Erst einmal kennenlernen.</h3>
+
+                        <p>
+                            Wir sprechen über dein Unternehmen,
+                            deine Vorstellungen und die Menschen,
+                            die du erreichen möchtest.
+                        </p>
+                    </div>
+
+                    <span class="process-arrow">↗</span>
+
+                </div>
+
+
+
+                <div class="process-item reveal">
+
+                    <span class="process-number">02</span>
+
+                    <div>
+                        <h3>Eine passende Richtung finden.</h3>
+
+                        <p>
+                            Wir entwickeln ein Konzept für Aufbau,
+                            Inhalte und Gestaltung. Du bekommst
+                            einen Eindruck vom möglichen Ergebnis.
+                        </p>
+                    </div>
+
+                    <span class="process-arrow">↗</span>
+
+                </div>
+
+
+
+                <div class="process-item reveal">
+
+                    <span class="process-number">03</span>
+
+                    <div>
+                        <h3>Gemeinsam fertigstellen.</h3>
+
+                        <p>
+                            Nach Feedback und Abstimmung wird
+                            die Website umgesetzt, getestet
+                            und für die Veröffentlichung vorbereitet.
+                        </p>
+                    </div>
+
+                    <span class="process-arrow">↗</span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- KONTAKT -->
+
+    <section class="contact-section" id="kontakt">
+
+        <div class="container contact-container reveal">
+
+            <div class="contact-content">
+
+                <div class="section-label">
+                    05 — DER NÄCHSTE SCHRITT
+                </div>
+
+                <h2>
+                    Eine gute Idee
+                    <br>
+                    verdient eine
+                    <br>
+                    <span class="gradient-text">gute Website.</span>
+                </h2>
+
+                <p>
+                    Du hast ein Unternehmen und möchtest deinen
+                    Online-Auftritt verbessern? Dann erzähl uns
+                    ein wenig davon. Ganz unverbindlich.
+                </p>
+
+            </div>
+
+
+            <div class="contact-box">
+
+                <span class="contact-overline">
+                    KONTAKTIERE VANTA
+                </span>
+
+                <h3>
+                    Lass uns etwas
+                    <br>
+                    Gutes gestalten.
+                </h3>
+
+                <a
+                    href="mailto:DEINE-EMAIL@BEISPIEL.DE"
+                    class="contact-email"
+                >
+                    DEINE-EMAIL@BEISPIEL.DE
+                    <span>↗</span>
+                </a>
+
+                <div class="contact-divider"></div>
+
+                <span class="contact-note">
+                    Persönlich. Unkompliziert. Ohne Verpflichtung.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
 
     </main>
 
@@ -330,25 +716,50 @@
 
     <footer class="footer">
 
-        <div class="footer-top">
+        <div class="container">
 
-            <a href="#" class="logo">
-                VANTA<span>.</span>
-            </a>
+            <div class="footer-main">
 
-            <p>DESIGNED TO MAKE AN IMPACT.</p>
+                <a href="#home" class="logo">
+                    <span class="logo-icon">V</span>
+                    VANTA<span class="registered">®</span>
+                </a>
 
-            <a href="#">BACK TO TOP ↑</a>
+                <p>
+                    Digitale Auftritte mit Charakter.
+                    <br>
+                    Ideen aus Leipzig.
+                </p>
 
-        </div>
+                <a href="#home" class="back-to-top">
+                    ZURÜCK NACH OBEN ↑
+                </a>
 
-        <div class="footer-bottom">
-            <span>© 2026 VANTA® STUDIO</span>
-            <span>MADE WITH PASSION.</span>
-            <span>LEIPZIG, GERMANY</span>
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © <span id="year"></span> VANTA Studio
+                </span>
+
+                <div class="footer-links">
+
+                    <a href="mailto:DEINE-EMAIL@BEISPIEL.DE">Kontakt</a>
+
+                    <a href="impressum.html">Impressum</a>
+
+                    <a href="datenschutz.html">Datenschutz</a>
+
+                </div>
+
+            </div>
+
         </div>
 
     </footer>
+
 
 </body>
 </html>
