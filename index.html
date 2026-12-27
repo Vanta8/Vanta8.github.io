@@ -10,606 +10,607 @@
 
 <style>
 :root {
-  --bg: #09090b;
-  --surface: #121215;
-  --surface2: #1b1b20;
-  --white: #ffffff;
-  --soft: #e4e4e7;
-  --muted: #898991;
-  --border: rgba(255,255,255,.11);
-  --accent: #ffffff;
+  --bg:#09090b;
+  --surface:#121215;
+  --surface2:#1b1b20;
+  --white:#fff;
+  --soft:#e4e4e7;
+  --muted:#898991;
+  --border:rgba(255,255,255,.11);
+  --accent:#fff;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
 }
 
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.65;
-  overflow-x: hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
+  text-decoration:none;
+  color:inherit;
 }
 
 button {
-  font: inherit;
+  font:inherit;
 }
 
 .container {
-  width: min(1120px, 90%);
-  margin: auto;
+  width:min(1120px,90%);
+  margin:auto;
 }
 
 ::selection {
-  background: white;
-  color: black;
+  background:white;
+  color:black;
 }
 
 /* NAVIGATION */
 
 header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(9,9,11,.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(9,9,11,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
 
 nav {
-  height: 78px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
 .logo {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 4px;
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:4px;
 }
 
 .logo span {
-  color: #77777e;
+  color:#77777e;
 }
 
 .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 34px;
+  display:flex;
+  align-items:center;
+  gap:34px;
 }
 
 .nav-links a {
-  font-size: 13px;
-  color: var(--muted);
-  transition: .25s;
+  font-size:13px;
+  color:var(--muted);
+  transition:.25s;
 }
 
 .nav-links a:hover {
-  color: white;
+  color:white;
 }
 
 .nav-cta {
-  background: white;
-  color: black !important;
-  padding: 11px 19px;
-  border-radius: 5px;
-  font-weight: bold;
+  background:white;
+  color:black!important;
+  padding:11px 19px;
+  border-radius:5px;
+  font-weight:bold;
 }
 
 .menu-button {
-  display: none;
-  background: var(--surface);
-  color: white;
-  border: 1px solid var(--border);
-  padding: 9px 13px;
-  border-radius: 6px;
-  cursor: pointer;
+  display:none;
+  background:var(--surface);
+  color:white;
+  border:1px solid var(--border);
+  padding:9px 13px;
+  border-radius:6px;
+  cursor:pointer;
 }
 
 /* HERO */
 
 .hero {
-  min-height: 660px;
-  padding: 140px 0 115px;
-  position: relative;
-  overflow: hidden;
+  min-height:660px;
+  padding:140px 0 115px;
+  position:relative;
+  overflow:hidden;
 }
 
 .hero::before {
-  content: "";
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  right: -200px;
-  top: -180px;
-  background: radial-gradient(circle, rgba(255,255,255,.10), transparent 70%);
-  pointer-events: none;
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  right:-200px;
+  top:-180px;
+  background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%);
+  pointer-events:none;
 }
 
 .hero::after {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  left: -250px;
-  bottom: -250px;
-  background: radial-gradient(circle, rgba(255,255,255,.045), transparent 70%);
-  pointer-events: none;
+  content:"";
+  position:absolute;
+  width:450px;
+  height:450px;
+  left:-250px;
+  bottom:-250px;
+  background:radial-gradient(circle,rgba(255,255,255,.045),transparent 70%);
+  pointer-events:none;
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,.035);
-  padding: 8px 14px;
-  border-radius: 50px;
-  font-size: 10px;
-  color: #d4d4d8;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.035);
+  padding:8px 14px;
+  border-radius:50px;
+  font-size:10px;
+  color:#d4d4d8;
+  letter-spacing:2px;
+  margin-bottom:30px;
 }
 
 .dot {
-  height: 6px;
-  width: 6px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 10px white;
+  height:6px;
+  width:6px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 10px white;
 }
 
 .hero h1 {
-  font-size: clamp(48px, 8vw, 91px);
-  line-height: 1.02;
-  letter-spacing: -5px;
-  max-width: 850px;
-  font-weight: 800;
+  font-size:clamp(48px,8vw,91px);
+  line-height:1.02;
+  letter-spacing:-5px;
+  max-width:850px;
+  font-weight:800;
 }
 
 .hero h1 span {
-  color: #77777e;
+  color:#77777e;
 }
 
 .hero-description {
-  max-width: 550px;
-  margin-top: 27px;
-  color: var(--muted);
-  font-size: 15px;
+  max-width:550px;
+  margin-top:27px;
+  color:var(--muted);
+  font-size:15px;
 }
 
 .hero-actions {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-  margin-top: 36px;
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:36px;
 }
 
 .btn {
-  padding: 14px 22px;
-  border-radius: 6px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: bold;
-  transition: .25s;
-  border: 1px solid transparent;
+  padding:14px 22px;
+  border-radius:6px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  font-weight:bold;
+  transition:.25s;
+  border:1px solid transparent;
 }
 
 .btn-primary {
-  background: white;
-  color: black;
+  background:white;
+  color:black;
 }
 
 .btn-primary:hover {
-  background: #d4d4d8;
-  transform: translateY(-3px);
+  background:#d4d4d8;
+  transform:translateY(-3px);
 }
 
 .btn-secondary {
-  border-color: var(--border);
-  color: white;
-  background: rgba(255,255,255,.025);
+  border-color:var(--border);
+  color:white;
+  background:rgba(255,255,255,.025);
 }
 
 .btn-secondary:hover {
-  border-color: white;
+  border-color:white;
 }
 
 /* INFO STRIP */
 
 .trust {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 24px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:24px 0;
 }
 
 .trust-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
 .trust-item {
-  font-size: 12px;
-  color: var(--muted);
+  font-size:12px;
+  color:var(--muted);
 }
 
 .trust-item strong {
-  color: white;
-  margin-right: 7px;
+  color:white;
+  margin-right:7px;
 }
 
 /* GENERAL */
 
 section {
-  padding: 100px 0;
+  padding:100px 0;
 }
 
 .section-label {
-  color: #aaaab2;
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  font-weight: bold;
-  margin-bottom: 15px;
-  text-transform: uppercase;
+  color:#aaaab2;
+  font-size:10px;
+  letter-spacing:2.5px;
+  font-weight:bold;
+  margin-bottom:15px;
+  text-transform:uppercase;
 }
 
 .section-title {
-  font-size: clamp(32px, 5vw, 54px);
-  line-height: 1.12;
-  letter-spacing: -2px;
-  max-width: 700px;
+  font-size:clamp(32px,5vw,54px);
+  line-height:1.12;
+  letter-spacing:-2px;
+  max-width:700px;
 }
 
 .section-description {
-  color: var(--muted);
-  max-width: 560px;
-  margin-top: 17px;
-  font-size: 14px;
+  color:var(--muted);
+  max-width:560px;
+  margin-top:17px;
+  font-size:14px;
 }
 
 /* SERVICES */
 
 .services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 45px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:45px;
 }
 
 .service-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 30px;
-  border-radius: 14px;
-  transition: .3s;
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:14px;
+  transition:.3s;
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255,255,255,.4);
-  background: #19191d;
+  transform:translateY(-6px);
+  border-color:rgba(255,255,255,.4);
+  background:#19191d;
 }
 
 .service-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  font-size: 20px;
-  margin-bottom: 23px;
-  color: white;
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-size:20px;
+  margin-bottom:23px;
+  color:white;
 }
 
 .service-card h3 {
-  font-size: 18px;
-  margin-bottom: 10px;
+  font-size:18px;
+  margin-bottom:10px;
 }
 
 .service-card p {
-  color: var(--muted);
-  font-size: 13px;
+  color:var(--muted);
+  font-size:13px;
 }
 
 /* PROCESS */
 
 .process {
-  background: #101013;
+  background:#101013;
 }
 
 .process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-top: 45px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:45px;
 }
 
 .process-card {
-  padding: 24px;
-  border-top: 1px solid #77777e;
-  background: rgba(255,255,255,.025);
+  padding:24px;
+  border-top:1px solid #77777e;
+  background:rgba(255,255,255,.025);
 }
 
 .process-number {
-  color: #a1a1aa;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
+  color:#a1a1aa;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:30px;
 }
 
 .process-card h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
+  font-size:17px;
+  margin-bottom:10px;
 }
 
 .process-card p {
-  font-size: 12px;
-  color: var(--muted);
+  font-size:12px;
+  color:var(--muted);
 }
 
 /* PRICING */
 
 .pricing-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  flex-wrap: wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  flex-wrap:wrap;
 }
 
 .pricing-note {
-  font-size: 12px;
-  color: var(--muted);
-  max-width: 260px;
+  font-size:12px;
+  color:var(--muted);
+  max-width:260px;
 }
 
 .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 48px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:48px;
 }
 
 .price-card {
-  padding: 30px 26px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  position: relative;
+  padding:30px 26px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
 }
 
 .price-card.featured {
-  border: 1px solid #e4e4e7;
-  background: linear-gradient(150deg,#252529,#151518 70%);
-  box-shadow: 0 0 45px rgba(255,255,255,.045);
+  border:1px solid #e4e4e7;
+  background:linear-gradient(150deg,#252529,#151518 70%);
+  box-shadow:0 0 45px rgba(255,255,255,.045);
 }
 
 .popular {
-  position: absolute;
-  top: -13px;
-  right: 20px;
-  background: white;
-  color: black;
-  padding: 5px 12px;
-  border-radius: 30px;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  position:absolute;
+  top:-13px;
+  right:20px;
+  background:white;
+  color:black;
+  padding:5px 12px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
 .plan-name {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
 .plan-description {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 8px;
-  min-height: 39px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px;
+  min-height:39px;
 }
 
 .price {
-  font-size: 40px;
-  font-weight: 800;
-  letter-spacing: -2px;
-  margin: 24px 0 5px;
+  font-size:40px;
+  font-weight:800;
+  letter-spacing:-2px;
+  margin:24px 0 5px;
 }
 
 .price small {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: normal;
-  letter-spacing: 0;
+  font-size:13px;
+  color:var(--muted);
+  font-weight:normal;
+  letter-spacing:0;
 }
 
 .price-caption {
-  font-size: 11px;
-  color: var(--muted);
+  font-size:11px;
+  color:var(--muted);
 }
 
 .price-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 25px 0;
+  height:1px;
+  background:var(--border);
+  margin:25px 0;
 }
 
 .features {
-  list-style: none;
-  flex: 1;
-  margin-bottom: 28px;
+  list-style:none;
+  flex:1;
+  margin-bottom:28px;
 }
 
 .features li {
-  font-size: 12px;
-  color: #d4d4d8;
-  margin: 14px 0;
+  font-size:12px;
+  color:#d4d4d8;
+  margin:14px 0;
 }
 
 .features li::before {
-  content: "✓";
-  color: white;
-  margin-right: 10px;
-  font-weight: bold;
+  content:"✓";
+  color:white;
+  margin-right:10px;
+  font-weight:bold;
 }
 
 .price-card .btn {
-  width: 100%;
+  width:100%;
 }
 
 .pricing-disclaimer {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 25px;
-  line-height: 1.8;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:25px;
+  line-height:1.8;
+  max-width:900px;
 }
 
 .maintenance {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 35px;
-  border-radius: 14px;
-  margin-top: 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:14px;
+  margin-top:30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
 }
 
 .maintenance h3 {
-  font-size: 21px;
+  font-size:21px;
 }
 
 .maintenance p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 7px;
-  max-width: 500px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:7px;
+  max-width:500px;
 }
 
 .maintenance-price {
-  font-size: 25px;
-  font-weight: bold;
-  white-space: nowrap;
+  font-size:25px;
+  font-weight:bold;
+  white-space:nowrap;
 }
 
 /* ABOUT */
 
 .about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
 }
 
 .about-visual {
-  min-height: 350px;
+  min-height:350px;
   background:
     radial-gradient(circle at 70% 30%,rgba(255,255,255,.12),transparent 40%),
     linear-gradient(145deg,#252529,#111114);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  border:1px solid var(--border);
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
 }
 
 .about-logo {
-  font-size: clamp(65px,10vw,115px);
-  font-weight: 900;
-  letter-spacing: -8px;
+  font-size:clamp(65px,10vw,115px);
+  font-weight:900;
+  letter-spacing:-8px;
 }
 
 .about-logo span {
-  color: #77777e;
+  color:#77777e;
 }
 
 .about-text {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 20px;
+  color:var(--muted);
+  font-size:14px;
+  margin-top:20px;
 }
 
 .about-points {
-  margin-top: 25px;
-  display: grid;
-  gap: 13px;
+  margin-top:25px;
+  display:grid;
+  gap:13px;
 }
 
 .about-point {
-  font-size: 13px;
-  color: #dedee2;
+  font-size:13px;
+  color:#dedee2;
 }
 
 .about-point span {
-  color: white;
-  margin-right: 10px;
+  color:white;
+  margin-right:10px;
 }
 
 /* FAQ */
 
 .faq {
-  background: #101013;
+  background:#101013;
 }
 
 .faq-list {
-  margin-top: 40px;
-  max-width: 800px;
+  margin-top:40px;
+  max-width:800px;
 }
 
 details {
-  border-bottom: 1px solid var(--border);
-  padding: 20px 0;
+  border-bottom:1px solid var(--border);
+  padding:20px 0;
 }
 
 summary {
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
 }
 
 summary::after {
-  content: "+";
-  color: white;
-  font-size: 20px;
+  content:"+";
+  color:white;
+  font-size:20px;
 }
 
 details[open] summary::after {
-  content: "−";
+  content:"−";
 }
 
 details p {
-  color: var(--muted);
-  font-size: 13px;
-  padding-top: 15px;
-  max-width: 650px;
+  color:var(--muted);
+  font-size:13px;
+  padding-top:15px;
+  max-width:650px;
 }
 
 /* CONTACT */
@@ -618,140 +619,148 @@ details p {
   background:
     radial-gradient(circle at 90% 10%,rgba(255,255,255,.10),transparent 40%),
     var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 65px 40px;
-  text-align: center;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:65px 40px;
+  text-align:center;
 }
 
 .contact-box h2 {
-  font-size: clamp(33px,6vw,55px);
-  letter-spacing: -2px;
-  line-height: 1.1;
+  font-size:clamp(33px,6vw,55px);
+  letter-spacing:-2px;
+  line-height:1.1;
 }
 
 .contact-box h2 span {
-  color: #9999a2;
+  color:#9999a2;
 }
 
 .contact-box p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 470px;
-  margin: 20px auto 28px;
+  color:var(--muted);
+  font-size:14px;
+  max-width:470px;
+  margin:20px auto 28px;
 }
 
 /* FOOTER */
 
 footer {
-  padding: 35px 0;
-  border-top: 1px solid var(--border);
+  padding:35px 0;
+  border-top:1px solid var(--border);
 }
 
 .footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  align-items: center;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  align-items:center;
 }
 
 .footer-copy {
-  color: var(--muted);
-  font-size: 11px;
+  color:var(--muted);
+  font-size:11px;
 }
 
 .footer-links {
-  display: flex;
-  gap: 20px;
-  font-size: 11px;
-  color: var(--muted);
+  display:flex;
+  gap:20px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.footer-links a {
+  transition:.25s;
+}
+
+.footer-links a:hover {
+  color:white;
 }
 
 /* RESPONSIVE */
 
 @media(max-width:800px) {
   .nav-links {
-    display: none;
-    position: absolute;
-    top: 78px;
-    left: 0;
-    right: 0;
-    padding: 25px 5%;
-    background: #111114;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 23px;
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    padding:25px 5%;
+    background:#111114;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:23px;
   }
 
   .nav-links.open {
-    display: flex;
+    display:flex;
   }
 
   .menu-button {
-    display: block;
+    display:block;
   }
 
   .services-grid,
   .pricing-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .process-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns:repeat(2,1fr);
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
+    grid-template-columns:1fr;
+    gap:35px;
   }
 
   .hero {
-    padding: 95px 0 85px;
-    min-height: auto;
+    padding:95px 0 85px;
+    min-height:auto;
   }
 
   .hero h1 {
-    letter-spacing: -3px;
+    letter-spacing:-3px;
   }
 }
 
 @media(max-width:480px) {
   section {
-    padding: 75px 0;
+    padding:75px 0;
   }
 
   .process-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .maintenance {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 25px;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:25px;
   }
 
   .contact-box {
-    padding: 45px 20px;
+    padding:45px 20px;
   }
 
   .trust-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display:grid;
+    grid-template-columns:1fr 1fr;
   }
 
   .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction:column;
+    align-items:flex-start;
   }
 }
 
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }
 </style>
@@ -762,6 +771,7 @@ footer {
 <header>
 <div class="container">
 <nav>
+
 <a href="#home" class="logo">VANTA<span>.</span></a>
 
 <button class="menu-button" id="menuButton"
@@ -774,11 +784,14 @@ aria-label="Menü öffnen" aria-expanded="false">☰</button>
 <a href="#about">Über VANTA</a>
 <a href="#contact" class="nav-cta">Projekt anfragen ↗</a>
 </div>
+
 </nav>
 </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 
 <section class="hero" id="home">
 <div class="container">
@@ -808,6 +821,8 @@ hinterlassen möchten.
 </div>
 </section>
 
+<!-- TRUST -->
+
 <div class="trust">
 <div class="container trust-inner">
 <div class="trust-item"><strong>01.</strong> Individuelles Design</div>
@@ -816,6 +831,8 @@ hinterlassen möchten.
 <div class="trust-item"><strong>04.</strong> Persönlicher Kontakt</div>
 </div>
 </div>
+
+<!-- SERVICES -->
 
 <section id="services">
 <div class="container">
@@ -851,6 +868,8 @@ Ein guter Online-Auftritt verbindet modernes Design mit
 </div>
 </div>
 </section>
+
+<!-- PROCESS -->
 
 <section class="process" id="process">
 <div class="container">
@@ -888,6 +907,8 @@ Ein guter Online-Auftritt verbindet modernes Design mit
 </div>
 </section>
 
+<!-- PRICING -->
+
 <section id="pricing">
 <div class="container">
 
@@ -896,6 +917,7 @@ Ein guter Online-Auftritt verbindet modernes Design mit
 <div class="section-label">Investition</div>
 <h2 class="section-title">Klare Preise.<br>Keine Überraschungen.</h2>
 </div>
+
 <p class="pricing-note">
 Wähle das passende Paket für dein Unternehmen.
 Individuelle Anforderungen besprechen wir persönlich.
@@ -908,8 +930,9 @@ Individuelle Anforderungen besprechen wir persönlich.
 <div class="plan-name">STARTER</div>
 <p class="plan-description">Für kleine Unternehmen und einen professionellen Einstieg.</p>
 <div class="price">199 €</div>
-<div class="price-caption">Einmaliger Beispielpreis</div>
+<div class="price-caption">Grundpreis · einmalig · verhandelbar</div>
 <div class="price-divider"></div>
+
 <ul class="features">
 <li>Individuelles Grunddesign</li>
 <li>Bis zu 3 Inhaltsbereiche/Seiten</li>
@@ -918,6 +941,7 @@ Individuelle Anforderungen besprechen wir persönlich.
 <li>SEO-Grundeinstellungen</li>
 <li>Eine Korrekturrunde</li>
 </ul>
+
 <a href="#contact" class="btn btn-secondary">Starter anfragen ↗</a>
 </article>
 
@@ -926,8 +950,9 @@ Individuelle Anforderungen besprechen wir persönlich.
 <div class="plan-name">PROFESSIONAL</div>
 <p class="plan-description">Für Unternehmen, die online stärker auftreten möchten.</p>
 <div class="price">349 €</div>
-<div class="price-caption">Einmaliger Beispielpreis</div>
+<div class="price-caption">Grundpreis · einmalig · verhandelbar</div>
 <div class="price-divider"></div>
+
 <ul class="features">
 <li>Individuelles Premium-Design</li>
 <li>Bis zu 5 Inhaltsseiten</li>
@@ -937,6 +962,7 @@ Individuelle Anforderungen besprechen wir persönlich.
 <li>Animationen und Effekte</li>
 <li>Zwei Korrekturrunden</li>
 </ul>
+
 <a href="#contact" class="btn btn-primary">Professional anfragen ↗</a>
 </article>
 
@@ -944,8 +970,9 @@ Individuelle Anforderungen besprechen wir persönlich.
 <div class="plan-name">PREMIUM</div>
 <p class="plan-description">Für umfangreichere Websites mit individuellen Anforderungen.</p>
 <div class="price">549 €</div>
-<div class="price-caption">Einmaliger Beispielpreis</div>
+<div class="price-caption">Grundpreis · einmalig · verhandelbar</div>
 <div class="price-divider"></div>
+
 <ul class="features">
 <li>Individuelles Premium-Konzept</li>
 <li>Bis zu 8 Inhaltsseiten</li>
@@ -955,14 +982,19 @@ Individuelle Anforderungen besprechen wir persönlich.
 <li>Erweiterte Animationen</li>
 <li>Drei Korrekturrunden</li>
 </ul>
+
 <a href="#contact" class="btn btn-secondary">Premium anfragen ↗</a>
 </article>
 
 </div>
 
 <p class="pricing-disclaimer">
-Alle Beträge sind unverbindliche Orientierungspreise.
-Der endgültige Preis wird vor Projektbeginn individuell vereinbart.
+Alle angegebenen Preise sind transparente Grundpreise und dienen
+als unverbindliche Orientierung. Jeder Preis ist individuell
+verhandelbar. Der endgültige Preis wird gemeinsam mit dem Kunden
+vor Projektbeginn abhängig von Umfang, Anforderungen und
+gewünschten Funktionen vereinbart.
+
 Domain, Hosting, kostenpflichtige Dienste, zusätzliche Funktionen
 und spätere Änderungen sind nicht automatisch enthalten.
 Die steuerliche Behandlung wird im konkreten Angebot geklärt.
@@ -978,6 +1010,8 @@ Die steuerliche Behandlung wird im konkreten Angebot geklärt.
 
 </div>
 </section>
+
+<!-- ABOUT -->
 
 <section id="about">
 <div class="container about-grid">
@@ -1006,6 +1040,8 @@ im Internet zu präsentieren.
 
 </div>
 </section>
+
+<!-- FAQ -->
 
 <section class="faq">
 <div class="container">
@@ -1044,6 +1080,8 @@ im Internet zu präsentieren.
 </div>
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
 <div class="container">
 <div class="contact-box">
@@ -1066,6 +1104,8 @@ class="btn btn-primary">Kontakt aufnehmen ↗</a>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 <div class="container footer-inner">
 
@@ -1076,8 +1116,8 @@ class="btn btn-primary">Kontakt aufnehmen ↗</a>
 </div>
 
 <div class="footer-links">
-<a href="impressum.html">Impressum</a>
-<a href="datenschutz.html">Datenschutz</a>
+<a href="legal.html#impressum">Impressum ↗</a>
+<a href="legal.html#datenschutz">Datenschutz ↗</a>
 </div>
 
 </div>
@@ -1089,20 +1129,20 @@ const navLinks = document.getElementById("navLinks");
 
 menuButton.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-expanded",String(isOpen));
   menuButton.textContent = isOpen ? "✕" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-expanded","false");
     menuButton.textContent = "☰";
   });
 });
 
 document.getElementById("year").textContent =
-  new Date().getFullYear();
+new Date().getFullYear();
 </script>
 
 </body>
